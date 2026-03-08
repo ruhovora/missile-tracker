@@ -3,6 +3,7 @@ import MapView from './components/MapView';
 import EventList from './components/EventList';
 import EventForm from './components/EventForm';
 import { getEvents, deleteEvent } from './api';
+import { Analytics } from '@vercel/analytics/react';
 
 const EVENT_TYPE_COLORS = {
   launch: '#ef4444',
@@ -140,6 +141,7 @@ export default function App() {
           onClose={() => { setShowForm(false); setEditingEvent(null); }}
         />
       )}
+      <Analytics />
     </div>
   );
 }
