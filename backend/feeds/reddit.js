@@ -33,12 +33,12 @@ async function fetchRedditFeeds() {
         if (!matchesKeywords(text)) continue;
 
         const sourceUrl = `https://reddit.com${permalink}`;
-        if (db.existsByUrl(sourceUrl)) continue;
+        if (await db.existsByUrl(sourceUrl)) continue;
 
         const description = selftext ? selftext.substring(0, 500) : '';
         const parsed = parseArticle(title, description);
 
-        db.insert({
+        await db.insert({
           title,
           description,
           ...parsed,

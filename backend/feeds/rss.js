@@ -33,12 +33,12 @@ async function fetchRSSFeeds() {
       for (const item of result.items) {
         const text = `${item.title} ${item.contentSnippet || item.content || ''}`;
         if (!matchesKeywords(text)) continue;
-        if (item.link && db.existsByUrl(item.link)) continue;
+        if (item.link && await db.existsByUrl(item.link)) continue;
 
         const description = item.contentSnippet || item.content || '';
         const parsed = parseArticle(item.title, description);
 
-        db.insert({
+        await db.insert({
           title: item.title,
           description,
           ...parsed,
