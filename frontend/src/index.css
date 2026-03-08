@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #1e293b;
+}
+
+/* Launch pulse at origin */
+@keyframes launch-pulse {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  50%  { transform: scale(2.2); opacity: 0.4; }
+  100% { transform: scale(1);   opacity: 0.9; }
+}
+
+/* Explosion rings expanding outward */
+@keyframes explosion-ring {
+  0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0;   }
+}
+
+/* Missile dot moving (controlled via JS, this just glows) */
+@keyframes missile-glow {
+  0%   { box-shadow: 0 0 4px 2px currentColor; }
+  50%  { box-shadow: 0 0 10px 5px currentColor; }
+  100% { box-shadow: 0 0 4px 2px currentColor; }
+}
+
+/* Intercept flash (green) */
+@keyframes intercept-flash {
+  0%   { transform: scale(0.5); opacity: 1; background: #22c55e; }
+  50%  { transform: scale(2);   opacity: 0.6; background: #86efac; }
+  100% { transform: scale(3);   opacity: 0; }
+}
+
+.launch-marker {
+  animation: launch-pulse 1.6s ease-in-out infinite;
+}
+
+.explosion-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+  border: 2px solid;
+  animation: explosion-ring 1.8s ease-out infinite;
+}
+
+.explosion-ring:nth-child(2) { animation-delay: 0.4s; }
+.explosion-ring:nth-child(3) { animation-delay: 0.8s; }
+
+.intercept-marker {
+  animation: intercept-flash 1.4s ease-out infinite;
+}
+
+.missile-dot {
+  animation: missile-glow 0.8s ease-in-out infinite;
+}
